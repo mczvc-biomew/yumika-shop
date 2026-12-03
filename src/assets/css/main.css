@@ -1,0 +1,1374 @@
+/* =====================================================
+   YUMIKA — PREMIUM GRADIENT BUTTON SYSTEM
+===================================================== */
+
+:root {
+  --btn-gradient: linear-gradient(
+    135deg,
+    #477bc4 0%,
+    #315c9e 48%,
+    #244778 100%
+  );
+
+  --btn-gradient-hover: linear-gradient(
+    135deg,
+    #568bd4 0%,
+    #386bb2 48%,
+    #28558d 100%
+  );
+
+  --btn-gradient-soft: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f3f6fb 100%
+  );
+
+  --btn-gradient-dark: linear-gradient(
+    135deg,
+    #343b48 0%,
+    #202936 100%
+  );
+
+  --btn-shadow:
+    0 5px 15px rgba(49, 92, 158, .18),
+    0 2px 4px rgba(49, 92, 158, .10);
+
+  --btn-shadow-hover:
+    0 10px 25px rgba(49, 92, 158, .28),
+    0 3px 8px rgba(49, 92, 158, .12);
+}
+
+
+/* =====================================================
+   01. GLOBAL BUTTON RESET
+===================================================== */
+
+button {
+  appearance: none;
+  -webkit-appearance: none;
+
+  font-family: var(--font-body);
+  font-weight: 600;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background .3s ease,
+    color .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease,
+    transform .3s cubic-bezier(.2, .7, .2, 1);
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+
+/* =====================================================
+   02. PRIMARY GRADIENT BUTTON
+   Used for main actions and checkout.
+===================================================== */
+
+.btn-primary,
+#about .btn-primary,
+.fixed.inset-0.z-50 aside .btn-primary,
+.fixed.inset-0.z-60 .btn-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 50px;
+
+  background: var(--btn-gradient) !important;
+  color: white !important;
+
+  box-shadow: var(--btn-shadow);
+
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .035em;
+
+  transition:
+    background .35s ease,
+    box-shadow .35s ease,
+    transform .35s ease;
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, .23) 48%,
+    transparent 75%
+  );
+
+  transform: translateX(-120%);
+  transition: transform .65s ease;
+}
+
+.btn-primary:hover::before {
+  transform: translateX(120%);
+}
+
+.btn-primary:hover {
+  background: var(--btn-gradient-hover) !important;
+  box-shadow: var(--btn-shadow-hover);
+  transform: translateY(-3px);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px) scale(.98);
+}
+
+
+/* =====================================================
+   03. OUTLINE / SECONDARY BUTTON
+===================================================== */
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border: 1px solid #d9e2f0;
+  border-radius: 50px;
+
+  background: var(--btn-gradient-soft) !important;
+  color: #315c9e !important;
+
+  box-shadow: 0 3px 10px rgba(49, 92, 158, .06);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  transition: all .3s ease;
+}
+
+.btn-outline:hover {
+  background: var(--btn-gradient) !important;
+  border-color: transparent;
+  color: white !important;
+  box-shadow: var(--btn-shadow);
+  transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   04. HERO BUTTONS
+===================================================== */
+
+#home .relative.z-10 a {
+  border-radius: 50px;
+  font-weight: 700;
+  transition: all .35s ease;
+}
+
+/* Primary hero CTA */
+
+#home .relative.z-10 a:first-child {
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #e9f0fa
+  ) !important;
+
+  color: #244778 !important;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .13);
+}
+
+#home .relative.z-10 a:first-child:hover {
+  background: var(--btn-gradient) !important;
+  color: white !important;
+  box-shadow: var(--btn-shadow-hover);
+}
+
+/* Secondary hero CTA */
+
+#home .relative.z-10 a:last-child {
+  border: 1px solid rgba(255, 255, 255, .65);
+  background: rgba(255, 255, 255, .10) !important;
+  color: white !important;
+  backdrop-filter: blur(10px);
+}
+
+#home .relative.z-10 a:last-child:hover {
+  background: rgba(255, 255, 255, .24) !important;
+  border-color: white;
+  transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   05. HEADER CART BUTTON
+===================================================== */
+
+header button[aria-label="Open shopping cart"] {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 17px;
+
+  border: 1px solid #dce5f2;
+  border-radius: 50px;
+
+  background: var(--btn-gradient-soft) !important;
+  color: #315c9e !important;
+
+  box-shadow: 0 3px 12px rgba(49, 92, 158, .07);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+header button[aria-label="Open shopping cart"]:hover {
+  background: var(--btn-gradient) !important;
+  color: white !important;
+  border-color: transparent;
+  box-shadow: var(--btn-shadow);
+  transform: translateY(-2px);
+}
+
+header button[aria-label="Open shopping cart"] svg {
+  width: 20px;
+  height: 20px;
+}
+
+header button[aria-label="Open shopping cart"] span {
+  font-size: 11px;
+}
+
+
+/* =====================================================
+   06. CART COUNT BADGE
+===================================================== */
+
+header button[aria-label="Open shopping cart"] span.absolute {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 21px;
+  height: 21px;
+
+  border: 2px solid white;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #78a8e9,
+    #315c9e
+  ) !important;
+
+  color: white !important;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  box-shadow: 0 3px 8px rgba(49, 92, 158, .2);
+}
+
+
+/* =====================================================
+   07. PRODUCT ADD TO CART
+===================================================== */
+
+#shop article > div:first-child > button:first-of-type {
+  border: 1px solid rgba(255, 255, 255, .3);
+
+  background: var(--btn-gradient) !important;
+  color: white !important;
+
+  border-radius: 50px;
+
+  box-shadow: var(--btn-shadow);
+
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+#shop article > div:first-child > button:first-of-type:hover {
+  background: var(--btn-gradient-hover) !important;
+  box-shadow: var(--btn-shadow-hover);
+  transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   08. PRODUCT QUICK VIEW
+===================================================== */
+
+#shop article > div:first-child > button:last-of-type {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 39px;
+  height: 39px;
+
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #eaf1fb
+  ) !important;
+
+  color: #315c9e !important;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+}
+
+#shop article > div:first-child > button:last-of-type:hover {
+  background: var(--btn-gradient) !important;
+  color: white !important;
+  transform: rotate(8deg) scale(1.08);
+}
+
+
+/* =====================================================
+   09. CATEGORY FILTER BUTTONS
+===================================================== */
+
+#shop .flex.flex-wrap.justify-center button {
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid #e0e6ef;
+  border-radius: 50px;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #f5f7fb
+  ) !important;
+
+  color: #656f7d !important;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  box-shadow: 0 2px 7px rgba(0, 0, 0, .025);
+}
+
+#shop .flex.flex-wrap.justify-center button:hover {
+  border-color: #8eacd5;
+  background: linear-gradient(
+    135deg,
+    #edf4ff,
+    #ffffff
+  ) !important;
+
+  color: #315c9e !important;
+  transform: translateY(-2px);
+}
+
+#shop .flex.flex-wrap.justify-center button.bg-neutral-900 {
+  border-color: transparent;
+
+  background: var(--btn-gradient) !important;
+  color: white !important;
+
+  box-shadow: var(--btn-shadow);
+}
+
+#shop .flex.flex-wrap.justify-center button.bg-neutral-900:hover {
+  background: var(--btn-gradient-hover) !important;
+  color: white !important;
+}
+
+
+/* =====================================================
+   10. NEWSLETTER BUTTON
+===================================================== */
+
+section.bg-neutral-950.text-white form button {
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 50px;
+
+  background: linear-gradient(
+    135deg,
+    #5a8bd0,
+    #315c9e 55%,
+    #244778
+  ) !important;
+
+  color: white !important;
+
+  box-shadow:
+    0 5px 20px rgba(49, 92, 158, .3),
+    inset 0 1px rgba(255, 255, 255, .2);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  transition: all .35s ease;
+}
+
+section.bg-neutral-950.text-white form button:hover {
+  background: linear-gradient(
+    135deg,
+    #78a8e9,
+    #386bb2
+  ) !important;
+
+  box-shadow: 0 8px 28px rgba(49, 92, 158, .4);
+  transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   11. CART DRAWER BUTTONS
+===================================================== */
+
+/* Close cart */
+
+.fixed.inset-0.z-50 aside > div:first-child > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid #e3e9f2;
+  border-radius: 50%;
+
+  background: var(--btn-gradient-soft) !important;
+  color: #315c9e !important;
+}
+
+.fixed.inset-0.z-50 aside > div:first-child > button:hover {
+  background: var(--btn-gradient) !important;
+  color: white !important;
+}
+
+/* Quantity buttons */
+
+.fixed.inset-0.z-50 aside .flex.items-center.border button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 32px;
+  min-height: 30px;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #315c9e;
+
+  font-size: 15px;
+}
+
+.fixed.inset-0.z-50 aside .flex.items-center.border button:hover {
+  background: var(--btn-gradient) !important;
+  color: white !important;
+}
+
+/* Remove item */
+
+.fixed.inset-0.z-50 aside button[aria-label="Remove product"] {
+  color: #9b9b9b;
+}
+
+.fixed.inset-0.z-50 aside button[aria-label="Remove product"]:hover {
+  color: var(--danger);
+}
+
+/* Continue shopping */
+
+.fixed.inset-0.z-50 aside .btn-primary {
+  background: var(--btn-gradient) !important;
+  color: white !important;
+}
+
+
+/* =====================================================
+   12. QUICK VIEW MODAL
+===================================================== */
+
+.fixed.inset-0.z-60 button[aria-label="Close product details"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid #e1e7f0;
+  border-radius: 50%;
+
+  background: var(--btn-gradient-soft) !important;
+  color: #315c9e !important;
+
+  box-shadow: var(--btn-shadow);
+}
+
+.fixed.inset-0.z-60 button[aria-label="Close product details"]:hover {
+  background: var(--btn-gradient) !important;
+  color: white !important;
+  transform: rotate(90deg);
+}
+
+
+/* =====================================================
+   13. MOBILE MENU BUTTON
+===================================================== */
+
+header button[aria-label="Toggle navigation"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid #e1e7f0;
+  border-radius: 50%;
+
+  background: var(--btn-gradient-soft) !important;
+  color: #315c9e !important;
+}
+
+header button[aria-label="Toggle navigation"]:hover {
+  background: var(--btn-gradient) !important;
+  color: white !important;
+  transform: rotate(90deg);
+}
+
+
+/* =====================================================
+   14. ANNOUNCEMENT CLOSE BUTTON
+===================================================== */
+
+button[aria-label="Close announcement"] {
+}
+
+/* =========================================
+   YUMIKA — ANNOUNCEMENT CLOSE BUTTON FIX
+========================================= */
+
+button[aria-label="Close announcement"] {
+
+  width: 28px;
+  height: 28px;
+  
+  font-size: 12px;
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .12);
+
+  color: white;
+
+  transform: none !important;
+
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+button[aria-label="Close announcement"]:hover {
+  background: linear-gradient(
+    135deg,
+    #477bc4,
+    #244778
+  ) !important;
+
+  border-color: rgba(255, 255, 255, .5);
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .15);
+
+  transform: none !important;
+}
+
+button[aria-label="Close announcement"]:active {
+  transform: scale(.94) !important;
+}
+
+/* Yumika — Announcement Bar Alignment Fix */
+
+button[aria-label="Close announcement"] {
+  position: absolute;
+  top: 50% !important;
+  right: 12px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 28px !important;
+  height: 28px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  line-height: 1 !important;
+
+  transform: translateY(-50%) !important;
+}
+
+/* Keep the announcement container as positioning context */
+div:has(> button[aria-label="Close announcement"]) {
+  position: relative;
+}
+
+/* Hover without rotation */
+button[aria-label="Close announcement"]:hover {
+  transform: translateY(-50%) !important;
+}
+
+/* =====================================================
+   15. GENERAL BUTTON INTERACTIONS
+===================================================== */
+
+button:active {
+  transform: scale(.97);
+}
+
+button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+button:focus-visible {
+  outline: 2px solid #75a1dc;
+  outline-offset: 4px;
+}
+
+
+/* =====================================================
+   16. RESPONSIVE BUTTONS
+===================================================== */
+
+@media (max-width: 768px) {
+  #shop article > div:first-child > button:first-of-type {
+    opacity: 1;
+    transform: none;
+  }
+
+  header button[aria-label="Open shopping cart"] {
+    padding: 9px 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  button::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =====================================================
+   YUMIKA — PREMIUM LINK DESIGN SYSTEM
+===================================================== */
+
+:root {
+  --link-primary: #315c9e;
+  --link-secondary: #6689bb;
+
+  --link-gradient: linear-gradient(
+    110deg,
+    #477bc4,
+    #315c9e 55%,
+    #244778
+  );
+
+  --link-gradient-hover: linear-gradient(
+    110deg,
+    #6496d9,
+    #386bb2 55%,
+    #315c9e
+  );
+}
+
+
+/* =====================================================
+   01. GLOBAL LINK RESET
+===================================================== */
+
+a {
+  color: inherit;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    color .3s ease,
+    background .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease,
+    transform .3s ease;
+}
+
+a:visited {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid #75a1dc;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+
+/* =====================================================
+   02. NAVIGATION LINKS
+===================================================== */
+
+header nav a {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  color: #555b65 !important;
+
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .045em;
+
+  transition: color .3s ease;
+}
+
+header nav a::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -9px;
+
+  width: 0;
+  height: 2px;
+
+  border-radius: 10px;
+  background: var(--link-gradient);
+
+  transition: width .35s cubic-bezier(.2, .7, .2, 1);
+}
+
+header nav a:hover {
+  color: var(--link-primary) !important;
+}
+
+header nav a:hover::after {
+  width: 100%;
+}
+
+header nav a.router-link-active {
+  color: var(--link-primary) !important;
+}
+
+header nav a.router-link-active::after {
+  width: 100%;
+}
+
+
+/* =====================================================
+   03. BRAND LOGO LINK
+===================================================== */
+
+header a:has(> span:first-child) {
+  color: var(--ink) !important;
+  transition: opacity .3s ease;
+}
+
+header a:has(> span:first-child):hover {
+  opacity: .75;
+}
+
+
+/* =====================================================
+   04. PRIMARY CTA LINKS
+===================================================== */
+
+a.btn-primary,
+a.yumika-button-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 28px;
+
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50px;
+
+  background: var(--link-gradient) !important;
+  color: #fff !important;
+
+  box-shadow: 0 5px 18px rgba(49, 92, 158, .2);
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+
+  transition: all .35s ease;
+}
+
+a.btn-primary:visited,
+a.yumika-button-primary:visited {
+  color: white !important;
+}
+
+a.btn-primary::before,
+a.yumika-button-primary::before {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255,255,255,.25) 50%,
+    transparent 80%
+  );
+
+  transform: translateX(-120%);
+  transition: transform .65s ease;
+}
+
+a.btn-primary:hover::before,
+a.yumika-button-primary:hover::before {
+  transform: translateX(120%);
+}
+
+a.btn-primary:hover,
+a.yumika-button-primary:hover {
+  background: var(--link-gradient-hover) !important;
+  color: white !important;
+
+  box-shadow: 0 10px 28px rgba(49, 92, 158, .3);
+  transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   05. SECONDARY CTA LINKS
+===================================================== */
+
+a.btn-outline,
+a.yumika-button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 13px 27px;
+
+  border: 1px solid #dbe4f1;
+  border-radius: 50px;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #edf3fb
+  ) !important;
+
+  color: var(--link-primary) !important;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  box-shadow: 0 3px 12px rgba(49, 92, 158, .06);
+}
+
+a.btn-outline:hover,
+a.yumika-button-outline:hover {
+  background: var(--link-gradient) !important;
+  border-color: transparent;
+  color: white !important;
+
+  box-shadow: 0 7px 20px rgba(49, 92, 158, .2);
+  transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   06. HERO LINKS
+===================================================== */
+
+#home a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#home a:first-child {
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #e8f0fc
+  ) !important;
+
+  color: #244778 !important;
+  border: 1px solid rgba(255,255,255,.5);
+
+  border-radius: 50px;
+
+  box-shadow: 0 6px 20px rgba(0,0,0,.12);
+}
+
+#home a:first-child:hover {
+  background: var(--link-gradient) !important;
+  color: white !important;
+  transform: translateY(-3px);
+}
+
+#home a:last-child {
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 50px;
+
+  background: rgba(255,255,255,.1) !important;
+  color: white !important;
+
+  backdrop-filter: blur(10px);
+}
+
+#home a:last-child:hover {
+  background: rgba(255,255,255,.25) !important;
+  color: white !important;
+  transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   07. COLLECTION LINKS
+===================================================== */
+
+#collections a {
+  position: relative;
+  overflow: hidden;
+}
+
+#collections a h3 {
+  transition: transform .35s ease;
+}
+
+#collections a:hover h3 {
+  transform: translateX(5px);
+}
+
+#collections a span {
+  transition:
+    color .3s ease,
+    letter-spacing .3s ease;
+}
+
+#collections a:hover span {
+  letter-spacing: .1em;
+}
+
+#collections a:hover img {
+  transform: scale(1.07);
+}
+
+
+/* =====================================================
+   08. PRODUCT LINKS
+===================================================== */
+
+#shop article a {
+  color: var(--ink) !important;
+  text-decoration: none;
+}
+
+#shop article a:hover {
+  color: var(--link-primary) !important;
+}
+
+#shop article h3 {
+  transition: color .3s ease;
+}
+
+#shop article a:hover h3 {
+  color: var(--link-primary);
+}
+
+/* Product category links */
+
+#shop article a.text-xs,
+#shop article a.text-sm {
+  color: #858b96 !important;
+}
+
+#shop article a.text-xs:hover,
+#shop article a.text-sm:hover {
+  color: var(--link-primary) !important;
+}
+
+
+/* =====================================================
+   09. FOOTER LINKS
+===================================================== */
+
+footer a {
+  position: relative;
+
+  display: inline-block;
+
+  color: #777b83 !important;
+
+  font-size: 12px;
+
+  transition: color .3s ease;
+}
+
+footer a:visited {
+  color: #777b83 !important;
+}
+
+footer a:hover {
+  color: var(--link-primary) !important;
+}
+
+footer .grid > div:not(:first-child) a::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--link-gradient);
+
+  transition: width .3s ease;
+}
+
+footer .grid > div:not(:first-child) a:hover::after {
+  width: 100%;
+}
+
+
+/* =====================================================
+   10. INLINE TEXT LINKS
+===================================================== */
+
+.yumika-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--link-primary) !important;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: all .3s ease;
+}
+
+.yumika-link:hover {
+  color: #6496d9 !important;
+  gap: 12px;
+}
+
+.yumika-link svg {
+  width: 16px;
+  height: 16px;
+
+  transition: transform .3s ease;
+}
+
+.yumika-link:hover svg {
+  transform: translateX(4px);
+}
+
+
+/* =====================================================
+   11. GRADIENT UNDERLINE LINKS
+===================================================== */
+
+.yumika-text-link {
+  position: relative;
+
+  display: inline-block;
+
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+
+.yumika-text-link::after {
+  content: "";
+
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: var(--link-gradient);
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition: transform .35s ease;
+}
+
+.yumika-text-link:hover {
+  color: var(--link-primary) !important;
+}
+
+.yumika-text-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+
+/* =====================================================
+   12. ICON LINKS
+===================================================== */
+
+.yumika-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid #dce5f2;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #edf3fb
+  );
+
+  color: var(--link-primary) !important;
+
+  box-shadow: 0 3px 10px rgba(49,92,158,.06);
+
+  transition: all .3s ease;
+}
+
+.yumika-icon-link:hover {
+  background: var(--link-gradient);
+  color: white !important;
+
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(49,92,158,.2);
+
+  transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   13. CART AND ACCOUNT LINKS
+===================================================== */
+
+header a[href*="account"],
+header a[href*="profile"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--ink) !important;
+}
+
+header a[href*="account"]:hover,
+header a[href*="profile"]:hover {
+  color: var(--link-primary) !important;
+}
+
+
+/* =====================================================
+   14. NEWSLETTER LINKS
+===================================================== */
+
+section.bg-neutral-950.text-white a {
+  color: #d9e8ff;
+}
+
+section.bg-neutral-950.text-white a:hover {
+  color: white;
+}
+
+
+/* =====================================================
+   15. LINK ANIMATIONS
+===================================================== */
+
+a:active {
+  transform: scale(.98);
+}
+
+a img {
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+a:has(img):hover img {
+  transform: scale(1.04);
+}
+
+
+/* =====================================================
+   16. RESPONSIVE LINKS
+===================================================== */
+
+@media (max-width: 768px) {
+  header nav a {
+    font-size: 13px;
+    padding-block: 8px;
+  }
+
+  footer a {
+    padding-block: 3px;
+  }
+
+  a.btn-primary,
+  a.btn-outline {
+    min-height: 46px;
+  }
+}
+
+
+/* =====================================================
+   17. REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  a::before,
+  a::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* Hide hamburger menu on desktop */
+@media (min-width: 769px) {
+  header button[aria-label="Toggle navigation"] {
+    display: none !important;
+  }
+}
+
+/* Show hamburger menu on mobile/tablet */
+@media (max-width: 768px) {
+  header button[aria-label="Toggle navigation"] {
+    display: flex !important;
+  }
+}
+
+/* =========================================
+   YUMIKA — CART DELETE BUTTON
+========================================= */
+
+.yumika-cart-remove,
+button[aria-label="Remove product"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+
+  padding: 0 !important;
+
+  border: 1px solid #dce7f5 !important;
+  border-radius: 50% !important;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #edf3fc 100%
+  ) !important;
+
+  color: #5279ad !important;
+
+  box-shadow:
+    0 3px 10px rgba(49, 92, 158, .08),
+    inset 0 1px 2px rgba(255, 255, 255, .9);
+
+  cursor: pointer;
+
+  transition: all .3s cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Hover */
+
+.yumika-cart-remove:hover,
+button[aria-label="Remove product"]:hover {
+  background: linear-gradient(
+    135deg,
+    #e98585,
+    #c94f5d
+  ) !important;
+
+  border-color: transparent !important;
+  color: white !important;
+
+  box-shadow: 0 6px 16px rgba(201, 79, 93, .25);
+
+  transform: translateY(-2px) rotate(90deg);
+}
+
+/* Active */
+
+.yumika-cart-remove:active,
+button[aria-label="Remove product"]:active {
+  transform: scale(.9);
+}
+
+/* SVG icon */
+
+.yumika-cart-remove svg,
+button[aria-label="Remove product"] svg {
+  width: 16px;
+  height: 16px;
+
+  stroke: currentColor;
+  stroke-width: 1.8;
+
+  transition: transform .3s ease;
+}
+
+/* Focus */
+
+.yumika-cart-remove:focus-visible,
+button[aria-label="Remove product"]:focus-visible {
+  outline: 2px solid #6c98d0;
+  outline-offset: 3px;
+}
