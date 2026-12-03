@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
     lastmod: new Date().toISOString(),
     priority: 0.7
   }
-  for (const webpage of ["/", "/mczvc", "/k9gb"]) {
+  for (const webpage of ["/", "/yumika-shop"]) {
     sitemap.write({
       url: webpage,
       ...sitemapCommon
