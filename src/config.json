@@ -1,0 +1,21 @@
+{
+    "siteMetadata": {
+        "title": "Yumika's Shop",
+        "siteUrl": "https://mczvc-biomew.github.io/yumika-shop",
+        "description": "Yumika's Shop",
+        "keywords":["Software","E-commerce"],        
+        "author": {
+          "name": "Meldencio Czarlemagne",
+          "description": "Discover the Yumika Brand Collection. Curated fashion and lifestyle essentials.",
+          "social": {
+            "facebook": "https://facebook.com/mczvc12",
+            "twitter": "https://x.com/mczvc12",
+            "linkedin": "https://www.linkedin.com/in/meldencio-czarlemagne",
+            "instagram": "https://instagram.com/mczvc12",
+            "youtube": "",
+            "github": "https://github.com/mczvc-biomew",
+            "twitch": ""
+          }
+        }
+      }
+}
