@@ -47,7 +47,7 @@ button {
   appearance: none;
   -webkit-appearance: none;
 
-  font-family: var(--font-body);
+  font-family: var(--font-body, Inter, ui-sans-serif, system-ui, sans-serif);
   font-weight: 600;
 
   cursor: pointer;
@@ -78,7 +78,7 @@ button:disabled {
 .btn-primary,
 #about .btn-primary,
 .fixed.inset-0.z-50 aside .btn-primary,
-.fixed.inset-0.z-60 .btn-primary {
+.fixed.inset-0.z-\[60\] .btn-primary {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -88,6 +88,8 @@ button:disabled {
   justify-content: center;
   gap: 12px;
 
+  padding: 14px 28px;
+
   border: 1px solid rgba(255, 255, 255, .2);
   border-radius: 50px;
 
@@ -96,7 +98,7 @@ button:disabled {
 
   box-shadow: var(--btn-shadow);
 
-  font-family: var(--font-body);
+  font-family: var(--font-body, Inter, ui-sans-serif, system-ui, sans-serif);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .035em;
@@ -149,6 +151,8 @@ button:disabled {
   align-items: center;
   justify-content: center;
   gap: 10px;
+
+  padding: 13px 27px;
 
   border: 1px solid #d9e2f0;
   border-radius: 50px;
@@ -499,7 +503,7 @@ section.bg-neutral-950.text-white form button:hover {
 }
 
 .fixed.inset-0.z-50 aside button[aria-label="Remove product"]:hover {
-  color: var(--danger);
+  color: var(--danger, #c94f5d);
 }
 
 /* Continue shopping */
@@ -514,7 +518,7 @@ section.bg-neutral-950.text-white form button:hover {
    12. QUICK VIEW MODAL
 ===================================================== */
 
-.fixed.inset-0.z-60 button[aria-label="Close product details"] {
+.fixed.inset-0.z-\[60\] button[aria-label="Close product details"] {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -531,7 +535,7 @@ section.bg-neutral-950.text-white form button:hover {
   box-shadow: var(--btn-shadow);
 }
 
-.fixed.inset-0.z-60 button[aria-label="Close product details"]:hover {
+.fixed.inset-0.z-\[60\] button[aria-label="Close product details"]:hover {
   background: var(--btn-gradient) !important;
   color: white !important;
   transform: rotate(90deg);
@@ -630,8 +634,8 @@ header button[aria-label="Toggle navigation"] {
   align-items: center;
   justify-content: center;
 
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
 
   border: 1px solid #e1e7f0;
   border-radius: 50%;
@@ -640,18 +644,10 @@ header button[aria-label="Toggle navigation"] {
   color: #315c9e !important;
 }
 
-header button[aria-label="Toggle navigation"]:hover {
-  background: var(--btn-gradient) !important;
-  color: white !important;
-}
-
 
 /* =====================================================
    14. ANNOUNCEMENT CLOSE BUTTON
 ===================================================== */
-
-button[aria-label="Close announcement"] {
-}
 
 /* =========================================
    YUMIKA — ANNOUNCEMENT CLOSE BUTTON FIX
@@ -752,7 +748,7 @@ button:focus-visible {
    16. RESPONSIVE BUTTONS
 ===================================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   #shop article > div:first-child > button:first-of-type {
     opacity: 1;
     transform: none;
@@ -838,7 +834,7 @@ header nav a {
 
   color: #555b65 !important;
 
-  font-family: var(--font-body);
+  font-family: var(--font-body, Inter, ui-sans-serif, system-ui, sans-serif);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .045em;
@@ -884,7 +880,7 @@ header nav a.router-link-active::after {
 ===================================================== */
 
 header a:has(> span:first-child) {
-  color: var(--ink) !important;
+  color: var(--ink, #1a1d23) !important;
   transition: opacity .3s ease;
 }
 
@@ -1090,7 +1086,7 @@ a.yumika-button-outline:hover {
 ===================================================== */
 
 #shop article a {
-  color: var(--ink) !important;
+  color: var(--ink, #1a1d23) !important;
   text-decoration: none;
 }
 
@@ -1133,6 +1129,11 @@ footer a {
   font-size: 12px;
 
   transition: color .3s ease;
+}
+
+footer .grid > div:first-child a,
+footer .grid > div:first-child a:visited {
+  color: var(--ink, #1a1d23) !important;
 }
 
 footer a:visited {
@@ -1206,7 +1207,7 @@ footer .grid > div:not(:first-child) a:hover::after {
 
   display: inline-block;
 
-  color: var(--ink) !important;
+  color: var(--ink, #1a1d23) !important;
   font-weight: 600;
 }
 
@@ -1287,7 +1288,7 @@ header a[href*="profile"] {
   align-items: center;
   gap: 7px;
 
-  color: var(--ink) !important;
+  color: var(--ink, #1a1d23) !important;
 }
 
 header a[href*="account"]:hover,
@@ -1330,7 +1331,7 @@ a:has(img):hover img {
    16. RESPONSIVE LINKS
 ===================================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   header nav a {
     font-size: 13px;
     padding-block: 8px;
@@ -1360,14 +1361,14 @@ a:has(img):hover img {
   }
 }
 /* Hide hamburger menu on desktop */
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   header button[aria-label="Toggle navigation"] {
     display: none !important;
   }
 }
 
 /* Show hamburger menu on mobile/tablet */
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   header button[aria-label="Toggle navigation"] {
     display: flex !important;
   }
@@ -1546,32 +1547,6 @@ button[aria-label="Remove product"]:focus-visible {
     background .3s ease;
 }
 
-/* Staggered entrance */
-
-.yumika-hamburger span:nth-child(1) {
-  animation: yumika-line-enter .5s .05s both;
-}
-
-.yumika-hamburger span:nth-child(2) {
-  animation: yumika-line-enter .5s .13s both;
-}
-
-.yumika-hamburger span:nth-child(3) {
-  animation: yumika-line-enter .5s .21s both;
-}
-
-@keyframes yumika-line-enter {
-  from {
-    opacity: 0;
-    transform: translateX(8px) scaleX(.3);
-  }
-  
-  to {
-    opacity: 1;
-    transform: translateX(0) scaleX(1);
-  }
-}
-
 /* Idle animation */
 
 .yumika-hamburger:not(.is-active):not(:hover) span:nth-child(2) {
@@ -1606,11 +1581,11 @@ button[aria-label="Remove product"]:focus-visible {
   background: white;
 }
 
-.yumika-hamburger:hover span:nth-child(1) {
+.yumika-hamburger:not(.is-active):hover span:nth-child(1) {
   width: 20px;
 }
 
-.yumika-hamburger:hover span:nth-child(3) {
+.yumika-hamburger:not(.is-active):hover span:nth-child(3) {
   width: 14px;
 }
 
@@ -1626,6 +1601,10 @@ button[aria-label="Remove product"]:focus-visible {
   width: 18px;
   background: white;
   animation: none;
+}
+
+.yumika-hamburger.is-active:hover {
+  transform: none;
 }
 
 .yumika-hamburger.is-active span:nth-child(1) {
@@ -1656,7 +1635,7 @@ button[aria-label="Remove product"]:focus-visible {
 
 /* Desktop */
 
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   .yumika-hamburger {
     display: none !important;
   }
