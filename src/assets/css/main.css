@@ -537,6 +537,101 @@ section.bg-neutral-950.text-white form button:hover {
   transform: rotate(90deg);
 }
 
+/* =========================================
+   YUMIKA — QUICK VIEW CLOSE BUTTON
+========================================= */
+
+button[aria-label="Close product details"] {
+  position: absolute !important;
+  top: 18px !important;
+  right: 18px !important;
+  z-index: 20 !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  border: 1px solid #dce7f5 !important;
+  border-radius: 50% !important;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #eaf1fb
+  ) !important;
+
+  color: #315c9e !important;
+
+  box-shadow:
+    0 4px 15px rgba(49, 92, 158, .10),
+    inset 0 1px 2px rgba(255, 255, 255, .9);
+
+  transform: none !important;
+
+  transition:
+    background .3s ease,
+    color .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease,
+    transform .3s ease;
+}
+
+/* Hover */
+
+button[aria-label="Close product details"]:hover {
+  background: linear-gradient(
+    135deg,
+    #6496d9,
+    #315c9e 55%,
+    #244778
+  ) !important;
+
+  border-color: transparent !important;
+  color: white !important;
+
+  box-shadow:
+    0 7px 20px rgba(49, 92, 158, .28);
+
+  transform: scale(1.07) !important;
+}
+
+/* SVG icon */
+
+button[aria-label="Close product details"] svg {
+  width: 18px !important;
+  height: 18px !important;
+
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Press */
+
+button[aria-label="Close product details"]:active {
+  transform: scale(.94) !important;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  button[aria-label="Close product details"] {
+    top: 12px !important;
+    right: 12px !important;
+
+    width: 38px !important;
+    height: 38px !important;
+  }
+}
+
 
 /* =====================================================
    13. MOBILE MENU BUTTON
@@ -560,7 +655,6 @@ header button[aria-label="Toggle navigation"] {
 header button[aria-label="Toggle navigation"]:hover {
   background: var(--btn-gradient) !important;
   color: white !important;
-  transform: rotate(90deg);
 }
 
 
@@ -1371,4 +1465,222 @@ button[aria-label="Remove product"] svg {
 button[aria-label="Remove product"]:focus-visible {
   outline: 2px solid #6c98d0;
   outline-offset: 3px;
+}
+
+
+/* =========================================
+   YUMIKA — PREMIUM HAMBURGER ANIMATION
+========================================= */
+
+.yumika-hamburger {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  
+  border: 1px solid #dce5f2;
+  border-radius: 50%;
+  
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #edf3fb
+  );
+  
+  color: #315c9e;
+  
+  box-shadow: 0 3px 12px rgba(49, 92, 158, .08);
+  
+  transition:
+    background .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease,
+    transform .35s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Animated background glow */
+
+.yumika-hamburger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  
+  border-radius: inherit;
+  
+  background: linear-gradient(
+    135deg,
+    #6496d9,
+    #315c9e 55%,
+    #244778
+  );
+  
+  opacity: 0;
+  transform: scale(.5);
+  
+  transition:
+    opacity .35s ease,
+    transform .45s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Hamburger lines */
+
+.yumika-hamburger span {
+  display: block;
+  
+  position: relative;
+  width: 17px;
+  height: 2px;
+  
+  border-radius: 10px;
+  
+  background: linear-gradient(
+    90deg,
+    #477bc4,
+    #244778
+  );
+  
+  transform-origin: center;
+  
+  transition:
+    transform .45s cubic-bezier(.68,-.3,.27,1.3),
+    opacity .25s ease,
+    width .35s ease,
+    background .3s ease;
+}
+
+/* Staggered entrance */
+
+.yumika-hamburger span:nth-child(1) {
+  animation: yumika-line-enter .5s .05s both;
+}
+
+.yumika-hamburger span:nth-child(2) {
+  animation: yumika-line-enter .5s .13s both;
+}
+
+.yumika-hamburger span:nth-child(3) {
+  animation: yumika-line-enter .5s .21s both;
+}
+
+@keyframes yumika-line-enter {
+  from {
+    opacity: 0;
+    transform: translateX(8px) scaleX(.3);
+  }
+  
+  to {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+/* Idle animation */
+
+.yumika-hamburger:not(.is-active):not(:hover) span:nth-child(2) {
+  animation: yumika-line-breathe 3s ease-in-out infinite;
+}
+
+@keyframes yumika-line-breathe {
+  0%, 100% {
+    width: 17px;
+  }
+  
+  50% {
+    width: 12px;
+  }
+}
+
+/* Hover */
+
+.yumika-hamburger:hover {
+  border-color: transparent;
+  box-shadow: 0 7px 20px rgba(49, 92, 158, .25);
+  transform: translateY(-2px);
+}
+
+.yumika-hamburger:hover::before,
+.yumika-hamburger.is-active::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.yumika-hamburger:hover span {
+  background: white;
+}
+
+.yumika-hamburger:hover span:nth-child(1) {
+  width: 20px;
+}
+
+.yumika-hamburger:hover span:nth-child(3) {
+  width: 14px;
+}
+
+/* Active: transform into X */
+
+.yumika-hamburger.is-active {
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(49, 92, 158, .3);
+  transform: rotate(0);
+}
+
+.yumika-hamburger.is-active span {
+  width: 18px;
+  background: white;
+  animation: none;
+}
+
+.yumika-hamburger.is-active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.yumika-hamburger.is-active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.yumika-hamburger.is-active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Click feedback */
+
+.yumika-hamburger:active {
+  transform: scale(.9);
+}
+
+/* Keyboard accessibility */
+
+.yumika-hamburger:focus-visible {
+  outline: 2px solid #75a1dc;
+  outline-offset: 4px;
+}
+
+/* Desktop */
+
+@media (min-width: 769px) {
+  .yumika-hamburger {
+    display: none !important;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .yumika-hamburger,
+  .yumika-hamburger span,
+  .yumika-hamburger::before {
+    animation: none !important;
+    transition: none !important;
+  }
 }
