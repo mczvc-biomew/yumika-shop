@@ -125,6 +125,10 @@ const cartCount = computed(() =>
   cart.value.reduce((sum, item) => sum + item.quantity, 0)
 )
 
+const cartLabel = computed(() =>
+  `${cartCount.value} ${cartCount.value === 1 ? 'item' : 'items'}`
+)
+
 const cartTotal = computed(() =>
   cart.value.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
@@ -158,18 +162,16 @@ function addToCart(product: Product) {
 }
 
 function updateQuantity(id: number, amount: number) {
-  const item = cart.value.find(
+  const target = cart.value.find(
     item => item.product.id === id
   )
 
-  if (!item) return
+  if (!target) return
 
-  item.quantity += amount
+  target.quantity += amount
 
-  if (item.quantity <= 0) {
-    cart.value = cart.value.filter(
-      item => item.product.id !== id
-    )
+  if (target.quantity <= 0) {
+    removeFromCart(id)
   }
 }
 
@@ -178,6 +180,29 @@ function removeFromCart(id: number) {
     item => item.product.id !== id
   )
 }
+
+// `alert` is not exposed to Vue templates, so call it from script
+function checkout() {
+  window.alert('Checkout integration is coming soon!')
+}
+
+// Close overlays with Escape and lock page scroll while one is open
+function onKeydown(e: KeyboardEvent) {
+  if (e.key !== 'Escape') return
+  cartOpen.value = false
+  selectedProduct.value = null
+  mobileMenuOpen.value = false
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
+  document.body.style.overflow = ''
+})
+
+watch([cartOpen, selectedProduct], ([cartIsOpen, product]) => {
+  document.body.style.overflow = cartIsOpen || product ? 'hidden' : ''
+})
 
 function subscribe() {
   if (!email.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
@@ -277,15 +302,17 @@ function subscribe() {
 
       <!-- Mobile Navigation -->
 
-      <div
-        v-if="mobileMenuOpen"
-        class="md:hidden border-t border-neutral-100 bg-white px-6 py-6 flex flex-col gap-5 text-sm"
-      >
-        <a href="#home" @click="mobileMenuOpen = false">Home</a>
-        <a href="#collections" @click="mobileMenuOpen = false">Collections</a>
-        <a href="#shop" @click="mobileMenuOpen = false">Shop</a>
-        <a href="#about" @click="mobileMenuOpen = false">Our Story</a>
-      </div>
+      <Transition name="menu">
+        <div
+          v-if="mobileMenuOpen"
+          class="md:hidden border-t border-neutral-100 bg-white px-6 py-6 flex flex-col gap-5 text-sm"
+        >
+          <a href="#home" @click="mobileMenuOpen = false">Home</a>
+          <a href="#collections" @click="mobileMenuOpen = false">Collections</a>
+          <a href="#shop" @click="mobileMenuOpen = false">Shop</a>
+          <a href="#about" @click="mobileMenuOpen = false">Our Story</a>
+        </div>
+      </Transition>
     </header>
 
     <!-- Hero -->
@@ -632,6 +659,7 @@ function subscribe() {
           <input
             v-model="email"
             type="email"
+            @input="subscribed = false"
             required
             placeholder="Enter your email address"
             class="flex-1 min-w-0 rounded-full bg-white/10 border border-white/15 px-6 py-4 text-sm outline-none focus:border-blue-400 placeholder:text-neutral-500"
@@ -708,25 +736,23 @@ function subscribe() {
 
     <!-- Cart Overlay -->
 
-    <Transition name="fade">
+    <Transition name="cart">
       <div
         v-if="cartOpen"
         @click.self="cartOpen = false"
         class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
       >
 
-        <Transition name="slide">
-          <aside
-            v-if="cartOpen"
-            class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col"
-          >
+        <aside
+          class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col"
+        >
 
             <div class="flex items-center justify-between p-6 border-b border-neutral-100">
 
               <div>
                 <h2 class="text-xl font-semibold">Your Cart</h2>
                 <p class="text-xs text-neutral-400 mt-1">
-                  {{ cartCount }} items
+                  {{ cartLabel }}
                 </p>
               </div>
 
@@ -845,7 +871,7 @@ function subscribe() {
 
               <button
                 class="w-full btn-primary py-4"
-                @click="alert('Checkout integration is coming soon!')"
+                @click="checkout"
               >
                 Proceed to Checkout
                 <span>→</span>
@@ -853,8 +879,7 @@ function subscribe() {
 
             </div>
 
-          </aside>
-        </Transition>
+        </aside>
 
       </div>
     </Transition>
@@ -903,7 +928,7 @@ function subscribe() {
             </h2>
             
             <p class="text-xl font-semibold mt-4 text-brand">
-              ₱{{ selectedProduct.price.toLocaleString('en-PH') }}
+              {{ formatPrice(selectedProduct.price) }}
             </p>
 
             <p class="text-sm text-neutral-500 leading-7 mt-4">
@@ -930,6 +955,7 @@ function subscribe() {
 <style>
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem; /* keep anchor targets clear of the sticky header */
 }
 
 body {
@@ -948,8 +974,8 @@ body {
   transform: translateY(15px);
 }
 
-.products-leave-active {
-  position: absolute;
+.products-move {
+  transition: transform 0.3s ease;
 }
 
 .fade-enter-active,
@@ -962,13 +988,34 @@ body {
   opacity: 0;
 }
 
-.slide-enter-active,
-.slide-leave-active {
+.menu-enter-active,
+.menu-leave-active {
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+.menu-enter-from,
+.menu-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.cart-enter-active,
+.cart-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.cart-enter-active aside,
+.cart-leave-active aside {
   transition: transform 0.3s ease;
 }
 
-.slide-enter-from,
-.slide-leave-to {
+.cart-enter-from,
+.cart-leave-to {
+  opacity: 0;
+}
+
+.cart-enter-from aside,
+.cart-leave-to aside {
   transform: translateX(100%);
 }
 
