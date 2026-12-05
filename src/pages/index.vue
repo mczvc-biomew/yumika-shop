@@ -92,6 +92,18 @@ const products: Product[] = [
   }
 ]
 
+if (import.meta.server) {
+  useSeo( {
+    title: "Yumika's Shop",
+    description: "Discover the Yumika Brand Collection. Curated fashion and lifestyle essentials.",
+    location: '/yumika-shop/',
+    image: '/images/Yumika-Shop.png',
+    type: 'WebSite',
+    useConfig: true,
+    fbid: '1515729449454273'
+  });
+}
+
 const activeCategory = ref('All')
 const cart = ref<CartItem[]>([])
 const cartOpen = ref(false)
@@ -247,16 +259,17 @@ function subscribe() {
               {{ cartCount }}
             </span>
           </button>
-
+          
           <button
-            class="md:hidden"
-            @click="mobileMenuOpen = !mobileMenuOpen"
+            class="yumika-hamburger"
+            :class="{ 'is-active': mobileMenuOpen }"
             aria-label="Toggle navigation"
+            :aria-expanded="mobileMenuOpen"
+            @click="mobileMenuOpen = !mobileMenuOpen"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="w-6 h-6">
-              <path v-if="!mobileMenuOpen" d="M4 7h16M4 12h16M4 17h16" />
-              <path v-else d="M6 6l12 12M18 6L6 18" />
-            </svg>
+            <span></span>
+            <span></span>
+            <span></span>
           </button>
 
         </div>
@@ -846,63 +859,70 @@ function subscribe() {
       </div>
     </Transition>
 
+    
     <!-- Quick View Modal -->
-
     <Transition name="fade">
       <div
         v-if="selectedProduct"
         @click.self="selectedProduct = null"
-        class="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+        class="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm flex items-start md:items-center justify-center p-3 sm:p-4 overflow-y-auto overflow-x-hidden"
       >
-
-        <div class="bg-white rounded-3xl overflow-hidden max-w-3xl w-full grid md:grid-cols-2 relative">
-
+        <div
+          class="relative bg-white rounded-2xl md:rounded-3xl overflow-hidden w-full max-w-3xl grid grid-cols-1 md:grid-cols-2 my-auto shrink-0 shadow-2xl"
+        >
+          <!-- Close Button -->
           <button
             @click="selectedProduct = null"
-            class="absolute right-4 top-4 z-10 bg-white rounded-full w-9 h-9 shadow flex items-center justify-center"
+            class="absolute right-3 top-3 md:right-4 md:top-4 z-20 bg-white/95 backdrop-blur rounded-full w-10 h-10 shadow-lg flex items-center justify-center text-brand hover:bg-brand hover:text-white transition-all duration-300"
             aria-label="Close product details"
           >
-            ✕
+            <span class="text-lg leading-none">✕</span>
           </button>
-
-          <img
-            :src="selectedProduct.image"
-            :alt="selectedProduct.name"
-            class="w-full h-full min-h-[320px] object-cover"
-          />
-
-          <div class="p-8 md:p-10 flex flex-col justify-center">
-
-            <span class="text-brand uppercase text-xs tracking-widest">
+          
+          <!-- Product Image -->
+          <div class="w-full h-[260px] sm:h-[340px] md:h-full md:min-h-[480px] bg-neutral-100">
+            <img
+              :src="selectedProduct.image"
+              :alt="selectedProduct.name"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+          
+          <!-- Product Information -->
+          <div
+            class="p-5 sm:p-7 md:p-10 flex flex-col justify-center min-w-0"
+          >
+            <span class="text-brand uppercase text-xs tracking-[0.2em] font-semibold">
               {{ selectedProduct.category }}
             </span>
-
-            <h2 class="text-2xl md:text-3xl font-semibold mt-4">
+            
+            <h2
+              class="text-2xl md:text-3xl font-semibold mt-3 leading-tight text-neutral-900 break-words"
+            >
               {{ selectedProduct.name }}
             </h2>
-
-            <p class="text-xl font-semibold mt-5">
-              {{ formatPrice(selectedProduct.price) }}
+            
+            <p class="text-xl font-semibold mt-4 text-brand">
+              ₱{{ selectedProduct.price.toLocaleString('en-PH') }}
             </p>
 
-            <p class="text-sm text-neutral-500 leading-7 mt-5">
+            <p class="text-sm text-neutral-500 leading-7 mt-4">
               {{ selectedProduct.description }}
             </p>
-
+            
+            <!-- Add to Cart -->
             <button
               @click="addToCart(selectedProduct)"
-              class="btn-primary mt-8 w-full"
+              class="btn-primary mt-7 w-full min-h-[48px] flex items-center justify-center gap-3"
             >
               Add to Cart
               <span>→</span>
             </button>
-
           </div>
-
         </div>
-
       </div>
     </Transition>
+
 
   </div>
 </template>
@@ -951,4 +971,7 @@ body {
 .slide-leave-to {
   transform: translateX(100%);
 }
+
+
+
 </style>
